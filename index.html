@@ -1083,7 +1083,7 @@ function triggerLowerThird() {
       }, 460);
     }
     if (step === 2) clearInterval(ltRollInterval);
-  }, 2000);
+  }, 3000);   /* 3 s titre → 3 s compositeur/label/année → 4 s titre (total 10 s) */
 
   /* Durée d'affichage */
   ltTimer = setTimeout(closeLowerThird, SHOW_DURATION * 1000);
