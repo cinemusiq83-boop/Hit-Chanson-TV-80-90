@@ -432,8 +432,8 @@ button {
     <div class="lt-bottom-face">
       <div class="lt-window">
         <div class="rolling-wrapper" id="textRoller">
-          <div class="text-item" id="ltItem2"><span class="ti">TITRE</span></div>
-          <div class="text-item info" id="ltItem1"><span class="ti" id="ltCompo">COMPOSITEURS</span><span class="ti2" id="ltLabel">LABEL</span><span class="ti2" id="ltYear">ANNÉE</span></div>
+          <div class="text-item info" id="ltItem2"><span class="ti2" id="ltLabel">LABEL</span><span class="ti2" id="ltYear">ANNÉE</span></div>
+          <div class="text-item" id="ltItem1"><span class="ti" id="ltCompo">COMPOSITEURS</span></div>
           <div class="text-item" id="ltItem0"><span class="ti">TITRE</span></div>
         </div>
       </div>
@@ -523,7 +523,7 @@ function triggerClockIntro() {
 ══════════════════════════════════════ */
 const playlistSource = [
  {"url": "https://files.catbox.moe/soyq75.mp4", "titre": "Why", "artiste": "3T Feat. Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Kenneth Edmonds", "annee": 1995},
- {"url": "https://files.catbox.moe/b9dwz2.mp4", "titre": "Take On Me", "artiste": "a-ha", "label": "Warner Warner Music France", "compositeurs": "M.Harket, M.Furuholmen, P.Waaktaar-Savoy", "annee": 1985, "dezoom": true},
+ {"url": "https://files.catbox.moe/b9dwz2.mp4", "titre": "Take On Me", "artiste": "a-ha", "label": "Warner Warner Music France", "compositeurs": "Morten Harket, Magne Furuholmen, Pal Waaktaar-Savoy", "annee": 1985, "dezoom": true},
  {"url": "https://files.catbox.moe/v5vh6h.mp4", "titre": "Money Money Money", "artiste": "ABBA", "label": "Polar Universal Music", "compositeurs": "Benny Andersson, Bjorn Ulvaeus", "annee": 1976},
  {"url": "https://files.catbox.moe/j6yjry.mp4", "titre": "Gimme! Gimme! Gimme! (A Man After Midnight)", "artiste": "ABBA", "label": "Polar Uiversal Music", "compositeurs": "Benny Andersson, Bjorn Ulvaeus", "annee": 1979},
  {"url": "https://files.catbox.moe/k1o6c4.mp4", "titre": "Voulez-Vous", "artiste": "ABBA", "label": "Polar Universal Music", "compositeurs": "Bjorn Ulvaeus, Benny Andersson", "annee": 1979},
@@ -533,17 +533,17 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/gc9snm.mp4", "titre": "Barbie Girl", "artiste": "Aqua", "label": "Universal Universal Music", "compositeurs": "S.Rasted, C.Norreen, R.Dif, L.Nystrøm", "annee": 1997, "dezoom": true},
  {"url": "https://files.catbox.moe/f5ex41.mp4", "titre": "Cruel Summer", "artiste": "Bananarama", "label": "London Barclay", "compositeurs": "S.Dallin, S.Fahey, K.Woodward, S.Jolley, T.Swain", "annee": 1983, "dezoom": true},
  {"url": "https://files.catbox.moe/l0g8rd.mp4", "titre": "Take My Breath Away", "artiste": "Berlin", "label": "SME France Sony Music", "compositeurs": "Giorgio Moroder, Tom Whitlock", "annee": 1986, "dezoom": true},
- {"url": "https://files.catbox.moe/ei7bwp.mp4", "titre": "(I've Had) The Time Of My Life", "artiste": "Bill Medley & Jennifer Warnes", "label": "RCA Music Group Sony BMG", "compositeurs": "F.Previte, D.Markowitz, J.DeNicola", "annee": 1992},
+ {"url": "https://files.catbox.moe/ei7bwp.mp4", "titre": "(I've Had) The Time Of My Life", "artiste": "Bill Medley & Jennifer Warnes", "label": "RCA Music Group Sony BMG", "compositeurs": "Franke Previte, Donald Markowitz, John DeNicola", "annee": 1992},
  {"url": "https://files.catbox.moe/yfiv8r.mp4", "titre": "Eyes Without A Face", "artiste": "Billy Idol", "label": "Chrysalis Sony BMG", "compositeurs": "Billy Idol, Steve Stevens", "annee": 1984},
  {"url": "https://files.catbox.moe/jpdxbo.mp4", "titre": "Caribbean Queen (No More Love On The Run)", "artiste": "Billy Ocean", "label": "Jivepic Sony BMG", "compositeurs": "Billy Ocean, Keith Diamond", "annee": 1984},
  {"url": "https://files.catbox.moe/k9rg2q.mp4", "titre": "Wonderful Life", "artiste": "Black", "label": "One Records / Polydor Universal Music", "compositeurs": "Colin Vearncombe", "annee": 1987},
  {"url": "https://files.catbox.moe/zfisxy.mp4", "titre": "Total Eclipse Of The Heart (Turn Around)", "artiste": "Bonnie Tyler", "label": "SME France Sony Music", "compositeurs": "Jim Steinman", "annee": 1982, "dezoom": true},
- {"url": "https://files.catbox.moe/u68srt.mp4", "titre": "I Wanna Go", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "M.Martin, S.Kotecha, Shellback", "annee": 2011, "dezoom": true},
+ {"url": "https://files.catbox.moe/u68srt.mp4", "titre": "I Wanna Go", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Max Martin, Savan Kotecha, Shellback", "annee": 2011, "dezoom": true},
  {"url": "https://files.catbox.moe/7jhqon.mp4", "titre": "(You Drive Me) Crazy", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "M.Martin, J.Elofsson, P.Magnusson, D.Kreuger", "annee": 1999},
  {"url": "https://files.catbox.moe/2l0nhq.mp4", "titre": "Overprotected", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Max Martin, Rami Yacoub", "annee": 2002, "dezoom": true},
  {"url": "https://files.catbox.moe/f3x2td.mp4", "titre": "Oops ! I Did It Again", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Max Martin, Rami Yacoub", "annee": 2000},
  {"url": "https://files.catbox.moe/6h29ls.mp4", "titre": "If U Seek Amy", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "S.Kotecha, A.Kronlund, M.Martin, Shellback", "annee": 2009},
- {"url": "https://files.catbox.moe/as2kua.mp4", "titre": "Lucky", "artiste": "Britney Spears", "label": "Sony Music Sony BMG", "compositeurs": "M.Martin, R.Yacoub, A.Kronlund", "annee": 2001},
+ {"url": "https://files.catbox.moe/as2kua.mp4", "titre": "Lucky", "artiste": "Britney Spears", "label": "Sony Music Sony BMG", "compositeurs": "Max Martin, Rami Yacoub, Alexander Kronlund", "annee": 2001},
  {"url": "https://files.catbox.moe/t1ubvc.mp4", "titre": "Stronger", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Max Martin, Rami", "annee": 2000},
  {"url": "https://files.catbox.moe/2p8czz.mp4", "titre": "Gimme More", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Marcella Araica", "annee": 2007},
  {"url": "https://files.catbox.moe/tkfdi6.mp4", "titre": "Baby One More Time", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "Max Martin", "annee": 1999},
@@ -552,7 +552,7 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/rm3jac.mp4", "titre": "Till The World Ends", "artiste": "Britney Spears", "label": "Jivepic Sony BMG", "compositeurs": "L.Gottwald, A.Kronlund, M.Martin, K.Sebert", "annee": 2011, "dezoom": true},
  {"url": "https://files.catbox.moe/c81ndm.mp4", "titre": "Work B**ch", "artiste": "Britney Spears", "label": "RCA Contemporary Sony BMG", "compositeurs": "Britney Spears", "annee": 2013},
  {"url": "https://files.catbox.moe/qk76h2.mp4", "titre": "Everytime", "artiste": "Britney Spears", "label": "Jive Sony BMG", "compositeurs": "Britney Spears, Annette Stamatelatos", "annee": 2004},
- {"url": "https://files.catbox.moe/qdb85r.mp4", "titre": "Smalltown Boy", "artiste": "Bronski Beat", "label": "London Barclay", "compositeurs": "J.Somerville, S.Bronski, L.Steinbachek", "annee": 1984},
+ {"url": "https://files.catbox.moe/qdb85r.mp4", "titre": "Smalltown Boy", "artiste": "Bronski Beat", "label": "London Barclay", "compositeurs": "Jimmy Somerville, Steve Bronski, Larry Steinbachek", "annee": 1984},
  {"url": "https://files.catbox.moe/2p1q75.mp4", "titre": "On Ne Change Pas", "artiste": "Celine Dion", "label": "Columbia Sony BMG", "compositeurs": "Jean Jacques Goldman", "annee": 1999},
  {"url": "https://files.catbox.moe/bbiica.mp4", "titre": "Beauty And The Beast", "artiste": "Celine Dion", "label": "Walt Disney Sony BMG", "compositeurs": "Howard Ashman, Alan Menken", "annee": 1991},
  {"url": "https://files.catbox.moe/nx6ykq.mp4", "titre": "S'Il Suffisait D'Aimer", "artiste": "Celine Dion", "label": "Columbia Sony BMG", "compositeurs": "Jean Jacques Goldman", "annee": 1998},
@@ -568,19 +568,19 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/84xr1a.mp4", "titre": "Believe", "artiste": "Cher", "label": "WEA Warner Music France", "compositeurs": "B.Higgins, S.McLennan, P.Barry, S.Torch, M.Gray, T.Powell", "annee": 1998},
  {"url": "https://files.catbox.moe/k8rqcm.mp4", "titre": "Wicked Game", "artiste": "Chris Isaak", "label": "Reprise Warner Music France", "compositeurs": "Chris Isaak", "annee": 1990},
  {"url": "https://files.catbox.moe/axx4or.mp4", "titre": "Gangsta's Paradise", "artiste": "Coolio Feat. L.V.", "label": "MCA Warner Music France", "compositeurs": "A.Ivey Jr, L.Sanders, D.Rasheed, S.Wonder", "annee": 1995},
- {"url": "https://files.catbox.moe/l89e26.mp4", "titre": "The Rhythm Of The Night", "artiste": "Corona", "label": "Airplay Records Universal Music", "compositeurs": "F.Bontempi, G.Spagna, A.Gordon", "annee": 1994},
+ {"url": "https://files.catbox.moe/l89e26.mp4", "titre": "The Rhythm Of The Night", "artiste": "Corona", "label": "Airplay Records Universal Music", "compositeurs": "Francesco Bontempi, Giorgio Spagna, Annerley Gordon", "annee": 1994},
  {"url": "https://files.catbox.moe/m5dffx.mp4", "titre": "Boule De Flipper", "artiste": "Corynne Charby", "label": "Polydor Universal Music", "compositeurs": "Jean Michel Beriat, Christophe", "annee": 1986},
  {"url": "https://files.catbox.moe/qlf33k.mp4", "titre": "Gypsy Woman (She's Homeless)", "artiste": "Crystal Waters", "label": "Mercury Universal Musical", "compositeurs": "Neal Conway, Crystal Waters", "annee": 1991},
  {"url": "https://files.catbox.moe/pu39ow.mp4", "titre": "Do You Really To Hurt Me", "artiste": "Culture Club", "label": "Virgin EMI Music France", "compositeurs": "Culture Club", "annee": 1983, "dezoom": true},
  {"url": "https://files.catbox.moe/63eloi.mp4", "titre": "Girls Just Want To Have Fun", "artiste": "Cyndi Lauper", "label": "Columbia Sony BMG", "compositeurs": "Robert Hazard", "annee": 1984},
- {"url": "https://files.catbox.moe/osvifs.mp4", "titre": "One More Time", "artiste": "Daft Punk", "label": "Labels EMI Music France", "compositeurs": "T.Bangalter, G-M.de Homem-Christo, Romanthony", "annee": 2000},
+ {"url": "https://files.catbox.moe/osvifs.mp4", "titre": "One More Time", "artiste": "Daft Punk", "label": "Labels EMI Music France", "compositeurs": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Romanthony", "annee": 2000},
  {"url": "https://files.catbox.moe/k09q28.mp4", "titre": "Around The World", "artiste": "Daft Punk", "label": "Labels Virgin EMI Music France", "compositeurs": "Thomas Bangalter, Guy-Manuel de Homem-Christo", "annee": 1997},
- {"url": "https://files.catbox.moe/tj4j7s.mp4", "titre": "Lose Yourself To Dance", "artiste": "Daft Punk", "label": "Columbia Sony BMG", "compositeurs": "T.Bangalter, G-M.de Homem-Christo, P.Williams, N.Rodgers", "annee": 2013, "dezoom": true},
- {"url": "https://files.catbox.moe/u0yawc.mp4", "titre": "Get Lucky", "artiste": "Daft Punk Feat. Pharrell Williams & Nile Rodgers", "label": "Columbia Sony BMG", "compositeurs": "T.Bangalter, G-M.de Homem-Christo, P.Williams, N.Rodgers", "annee": 2013},
- {"url": "https://files.catbox.moe/610zof.mp4", "titre": "Instant Crush", "artiste": "Daft Punk Feat. Julian Casablancas", "label": "Columbia Sony BMG", "compositeurs": "T.Bangalter, G-M.de Homem-Christo, J.Casablancas", "annee": 2013},
+ {"url": "https://files.catbox.moe/tj4j7s.mp4", "titre": "Lose Yourself To Dance", "artiste": "Daft Punk", "label": "Columbia Sony BMG", "compositeurs": "T.Bangalter, G.de Homem-Christo, P.Williams, N.Rodgers", "annee": 2013, "dezoom": true},
+ {"url": "https://files.catbox.moe/u0yawc.mp4", "titre": "Get Lucky", "artiste": "Daft Punk Feat. Pharrell Williams & Nile Rodgers", "label": "Columbia Sony BMG", "compositeurs": "T.Bangalter, G.de Homem-Christo, P.Williams, N.Rodgers", "annee": 2013},
+ {"url": "https://files.catbox.moe/610zof.mp4", "titre": "Instant Crush", "artiste": "Daft Punk Feat. Julian Casablancas", "label": "Columbia Sony BMG", "compositeurs": "Thomad Bangalter, Guy Manuel de Homem-Christo, Julian Casablancas", "annee": 2013},
  {"url": "https://files.catbox.moe/7u8c42.mp4", "titre": "Sauver L'Amour", "artiste": "Daniel Balavoine", "label": "Barclay Universal Music", "compositeurs": "Daniel Balavoine", "annee": 1986},
  {"url": "https://files.catbox.moe/vgqrye.mp4", "titre": "You Spin Me Round", "artiste": "Dead Or Alive", "label": "Sony Music Sony Music", "compositeurs": "Dead Or Alive", "annee": 1985, "dezoom": true},
- {"url": "https://files.catbox.moe/1o78dk.mp4", "titre": "Nuit De Folie", "artiste": "Debut de Soiree", "label": "Columbia Sony Music", "compositeurs": "W.Picard, C.Mainguy, S.Pichot", "annee": 1988},
+ {"url": "https://files.catbox.moe/1o78dk.mp4", "titre": "Nuit De Folie", "artiste": "Debut de Soiree", "label": "Columbia Sony Music", "compositeurs": "William Picard, Claude Mainguy, Sauveur Pichot", "annee": 1988},
  {"url": "https://files.catbox.moe/korx4a.mp4", "titre": "Just Can't Get Enough", "artiste": "Depeche Mode", "label": "Labels EMI Music France", "compositeurs": "Vince Clarke", "annee": 1981},
  {"url": "https://files.catbox.moe/d5s14o.mp4", "titre": "Personal Jesus", "artiste": "Depeche Mode", "label": "Labels EMI Music France", "compositeurs": "Martin Gore", "annee": 1989},
  {"url": "https://files.catbox.moe/1m11f9.mp4", "titre": "Enjoy The Silence", "artiste": "Depeche Mode", "label": "Labels EMI Music France", "compositeurs": "Martin Gore", "annee": 1990},
@@ -595,11 +595,11 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/rblrjv.mp4", "titre": "Can You Feel The Love Tonight", "artiste": "Elton John", "label": "One Records / Polydor Universal Music", "compositeurs": "Tim Rice, Elton John", "annee": 1994},
  {"url": "https://files.catbox.moe/2dho5l.mp4", "titre": "Cold Heart", "artiste": "Elton John & Dua Lipa", "label": "Virgin Records Universal Music", "compositeurs": "E.John, B.Taupin, N.Littlemore, P.Mayes, S.Littlemore", "annee": 2021, "dezoom": true},
  {"url": "https://files.catbox.moe/hw1ns6.mp4", "titre": "Don't Go Breaking My Heart", "artiste": "Elton John Feat. Kiki Dee", "label": "One Records / Polydor Universal Music", "compositeurs": "Elton John, Bernie Taupin", "annee": 1976},
- {"url": "https://files.catbox.moe/7zfg5q.mp4", "titre": "Piu Bella Cosa", "artiste": "Eros Ramazzotti", "label": "SME Italy Sony Music", "compositeurs": "E.Ramazzotti, C.Guidetti, A.Cogliati", "annee": 1996},
+ {"url": "https://files.catbox.moe/7zfg5q.mp4", "titre": "Piu Bella Cosa", "artiste": "Eros Ramazzotti", "label": "SME Italy Sony Music", "compositeurs": "Eros Ramazzotti, Claudio Guidetti, Adelio Cogliati", "annee": 1996},
  {"url": "https://files.catbox.moe/nr6uom.mp4", "titre": "Cose Della Vita (Can't Stop Thinking Of You)", "artiste": "Eros Ramazzotti Feat. Tina Turner", "label": "SME Italy Sony Music", "compositeurs": "E.Ramazzotti, P.Cassano, T.Turner J.Ralston, A.Cogliati", "annee": 1997},
  {"url": "https://files.catbox.moe/yv1u8t.mp4", "titre": "The Final Countdown", "artiste": "Europe", "label": "Epic Records Sony Music", "compositeurs": "Joey Tempest", "annee": 1986, "dezoom": true},
  {"url": "https://files.catbox.moe/bkihor.mp4", "titre": "Sweet Dreams", "artiste": "Eurythmics", "label": "RCA Arista Sony BMG", "compositeurs": "Annie Lennox, Dave Stewart", "annee": 1983},
- {"url": "https://files.catbox.moe/6nbiqw.mp4", "titre": "Words", "artiste": "F.R. David", "label": "Carrere Warner Music France", "compositeurs": "F.R. David, M.Kupersmith, L-S.Yaguda", "annee": 1982},
+ {"url": "https://files.catbox.moe/6nbiqw.mp4", "titre": "Words", "artiste": "F.R. David", "label": "Carrere Warner Music France", "compositeurs": "F.R. David, Martin Kupersmith, Louis S. Yaguda", "annee": 1982},
  {"url": "https://files.catbox.moe/l6zcgk.mp4", "titre": "Ella, Elle L'a", "artiste": "France Gall", "label": "P.V.P. Warner Music", "compositeurs": "Michel Berger", "annee": 1987, "dezoom": true},
  {"url": "https://files.catbox.moe/jf6utq.mp4", "titre": "Encore Et Encore", "artiste": "Francis Cabrel", "label": "Columbia Sony Music", "compositeurs": "Francis Cabrel", "annee": 1990},
  {"url": "https://files.catbox.moe/3k5t9i.mp4", "titre": "La Corrida", "artiste": "Francis Cabrel", "label": "Columbia Sony Music", "compositeurs": "Francis Cabrel", "annee": 1994},
@@ -612,13 +612,13 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/rppbme.mp4", "titre": "Careless Whisper", "artiste": "George Michael", "label": "Jivepic Sony BMG", "compositeurs": "George Michael, Andrew Ridgeley", "annee": 1984},
  {"url": "https://files.catbox.moe/pqk86c.mp4", "titre": "Faith", "artiste": "George Michael", "label": "Jivepic Sony BMG", "compositeurs": "George Michael", "annee": 1987},
  {"url": "https://files.catbox.moe/s4duya.mp4", "titre": "Freedom", "artiste": "George Michael", "label": "Jivepic Sony BMG", "compositeurs": "George Michael", "annee": 1990},
- {"url": "https://files.catbox.moe/xyi6er.mp4", "titre": "Capitaine Abandonne", "artiste": "Gold", "label": "WEA Warner Music France", "compositeurs": "J.Cardona, B.Mazauric, E.Wandelmer", "annee": 1985},
+ {"url": "https://files.catbox.moe/xyi6er.mp4", "titre": "Capitaine Abandonne", "artiste": "Gold", "label": "WEA Warner Music France", "compositeurs": "Jacques Cardona, Bernard Mazauric, Emile Wandelmer", "annee": 1985},
  {"url": "https://files.catbox.moe/i2z2wd.mp4", "titre": "Plus Pres Des Etoiles", "artiste": "Gold", "label": "WEA Warner Music France", "compositeurs": "Jean Garcia", "annee": 1985},
  {"url": "https://files.catbox.moe/581td6.mp4", "titre": "What Is Love", "artiste": "Haddaway", "label": "Coconut Sony Music", "compositeurs": "Dee Dee Halligan, Junior Torello", "annee": 1993},
  {"url": "https://files.catbox.moe/hehd2n.mp4", "titre": "The Power Of Love", "artiste": "Huey Lewis & The News", "label": "Chrysalis EMI", "compositeurs": "Huey Lewis, Chris Hayes", "annee": 1985},
- {"url": "https://files.catbox.moe/o83cbk.mp4", "titre": "Les Demons De Minuit", "artiste": "Images", "label": "Wagram", "compositeurs": "P.Mimouni, C.Despres, R.Seff", "annee": 1986},
- {"url": "https://files.catbox.moe/fmee8v.mp4", "titre": "Corps A Corps", "artiste": "Images", "label": "Wagram", "compositeurs": "J-L.Pujade, M.Ramsamy, F.Locci", "annee": 1986},
- {"url": "https://files.catbox.moe/egwul8.mp4", "titre": "Maitresse", "artiste": "Images", "label": "Wagram", "compositeurs": "Jean-LouisPujade, Frederic Locci", "annee": 1987},
+ {"url": "https://files.catbox.moe/o83cbk.mp4", "titre": "Les Demons De Minuit", "artiste": "Images", "label": "Wagram", "compositeurs": "Philippe Mimouni, Christophe Despres, Richard Seff", "annee": 1986},
+ {"url": "https://files.catbox.moe/fmee8v.mp4", "titre": "Corps A Corps", "artiste": "Images", "label": "Wagram", "compositeurs": "Jean-Louis Pujade, Mario Ramsamy, Frederic Locci", "annee": 1986},
+ {"url": "https://files.catbox.moe/egwul8.mp4", "titre": "Maitresse", "artiste": "Images", "label": "Wagram", "compositeurs": "Jean-Louis Pujade, Frederic Locci", "annee": 1987},
  {"url": "https://files.catbox.moe/slyht4.mp4", "titre": "Just An Illusion", "artiste": "Imagination", "label": "R&B Sony BMG", "compositeurs": "L.John, A.Ingram, S.Jolley, T.Swain", "annee": 1982},
  {"url": "https://files.catbox.moe/l66l9n.mp4", "titre": "Original Sin", "artiste": "INXS", "label": "One Records / Polydor Universal Music", "compositeurs": "Michael Hutchence, Andrew Farriss", "annee": 1983},
  {"url": "https://files.catbox.moe/aiw353.mp4", "titre": "Pull Marine", "artiste": "Isabelle Adjani", "label": "Pantheon Universal Music", "compositeurs": "Serge Gainsbourg, Isabelle Adjani", "annee": 1983},
@@ -630,22 +630,22 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/xf3itu.mp4", "titre": "Je Marche Seul", "artiste": "Jean-Jacques Goldman", "label": "SME France Sony Music", "compositeurs": "Jean-Jacques Goldman", "annee": 1984},
  {"url": "https://files.catbox.moe/64mo3o.mp4", "titre": "La-Bas", "artiste": "Jean-Jacques Goldman Feat. Sirima", "label": "SME France Sony Music", "compositeurs": "Jean-Jacques Goldman", "annee": 1987},
  {"url": "https://files.catbox.moe/6y490h.mp4", "titre": "Macumba", "artiste": "Jean-Pierre Mader", "label": "Flarenasch Musidisc", "compositeurs": "Jean-Pierre Mader, Richard Seff", "annee": 1985},
- {"url": "https://files.catbox.moe/0t6ken.mp4", "titre": "Toute Premiere Fois", "artiste": "Jeanne Mas", "label": "EMI EMI Music France", "compositeurs": "J.Mas, Zanelli, R.Musumarra", "annee": 1984},
+ {"url": "https://files.catbox.moe/0t6ken.mp4", "titre": "Toute Premiere Fois", "artiste": "Jeanne Mas", "label": "EMI EMI Music France", "compositeurs": "Jeanne Mas, Zanelli, Romano Musumarra", "annee": 1984},
  {"url": "https://files.catbox.moe/76we06.mp4", "titre": "En Rouge Et Noir", "artiste": "Jeanne Mas", "label": "EMI EMI Music France", "compositeurs": "Jeanne Mas, Romano Musumarra", "annee": 1986, "dezoom": true},
- {"url": "https://files.catbox.moe/ttspxi.mp4", "titre": "When The Rain Begins To Fall", "artiste": "Jermaine Jackson & Pia Zadora", "label": "Ariola Sony Music", "compositeurs": "P.March, M.Bradley, S.Wittmack", "annee": 1984, "dezoom": true},
+ {"url": "https://files.catbox.moe/ttspxi.mp4", "titre": "When The Rain Begins To Fall", "artiste": "Jermaine Jackson & Pia Zadora", "label": "Ariola Sony Music", "compositeurs": "Peggy March, Michael Bradley, Steve Wittmack", "annee": 1984, "dezoom": true},
  {"url": "https://files.catbox.moe/nqb9vo.mp4", "titre": "I Can See Clearly Now", "artiste": "Jimmy Cliff", "label": "Columbia Sony Music", "compositeurs": "Johnny Nash", "annee": 1994, "dezoom": true},
  {"url": "https://files.catbox.moe/ryaukh.mp4", "titre": "You Make Me Feel", "artiste": "Jimmy Sommerville", "label": "London Barclay", "compositeurs": "James Wirrick, Sylvester James", "annee": 1990},
  {"url": "https://files.catbox.moe/hgu8ai.mp4", "titre": "Quelque Chose De Tennessee", "artiste": "Johnny Hallyday", "label": "Mercury Universal Music", "compositeurs": "Michel Berger", "annee": 1985},
  {"url": "https://files.catbox.moe/t77tju.mp4", "titre": "L'Envie", "artiste": "Johnny Hallyday", "label": "Mercury Universal Music", "compositeurs": "Jean-Jacques Goldman", "annee": 1986},
  {"url": "https://files.catbox.moe/52pkxv.mp4", "titre": "Je Te Promets", "artiste": "Johnny Hallyday", "label": "Mercury Universal Music", "compositeurs": "Jean-Jacques Goldman", "annee": 1986},
- {"url": "https://files.catbox.moe/bur9lo.mp4", "titre": "Allumer Le Feu", "artiste": "Johnny Hallyday", "label": "Mercury Universal Music", "compositeurs": "Zazie, P.Obispo, P.Jaconelli", "annee": 1998},
+ {"url": "https://files.catbox.moe/bur9lo.mp4", "titre": "Allumer Le Feu", "artiste": "Johnny Hallyday", "label": "Mercury Universal Music", "compositeurs": "Zazie, Pascal Obispo, Pierre Jaconelli", "annee": 1998},
  {"url": "https://files.catbox.moe/s6gzu5.mp4", "titre": "La Fille Aux Bas Nylons", "artiste": "Julien Clerc", "label": "Virgin Records Universal Music", "compositeurs": "Julien Clerc, Luc Plamondon", "annee": 1984},
  {"url": "https://files.catbox.moe/qek94p.mp4", "titre": "Running Up That Hill", "artiste": "Kate Bush", "label": "EMI EMI", "compositeurs": "Kate Bush", "annee": 1985, "dezoom": true},
  {"url": "https://files.catbox.moe/wxmpis.mp4", "titre": "Bette Davis Eyes", "artiste": "Kim Carnes", "label": "Warner Music Warner Music", "compositeurs": "Jackie DeShannon", "annee": 1981},
  {"url": "https://files.catbox.moe/5agej8.mp4", "titre": "Celebration", "artiste": "Kool & The Gang", "label": "One Records / Polydor Universal Music", "compositeurs": "R.Bell, C.Smith, G.Brown, J.Taylor, R.Mickens, E.Toon Jr., R.Bell, E.Deodato", "annee": 1980},
  {"url": "https://files.catbox.moe/5oclks.mp4", "titre": "Get Down On It", "artiste": "Kool & The Gang", "label": "One Records / Polydor Universal Music", "compositeurs": "J.Taylor, R.Bell, R.Bell, G.Brown, R.Mickens, C.Smith, C.Smith, D.Thomas", "annee": 1981},
- {"url": "https://files.catbox.moe/krw1e7.mp4", "titre": "Fresh", "artiste": "Kool & The Gang", "label": "Mercury Universal Music", "compositeurs": "J.Taylor, S.Linzer, Kool & The Gang", "annee": 1984},
- {"url": "https://files.catbox.moe/ailff8.mp4", "titre": "Cherish", "artiste": "Kool & The Gang", "label": "Mercury Universal Music", "compositeurs": "J.Taylor, R.Bell, Kool & The Gang", "annee": 1985},
+ {"url": "https://files.catbox.moe/krw1e7.mp4", "titre": "Fresh", "artiste": "Kool & The Gang", "label": "Mercury Universal Music", "compositeurs": "James Taylor, Sandy Linzer, Kool & The Gang", "annee": 1984},
+ {"url": "https://files.catbox.moe/ailff8.mp4", "titre": "Cherish", "artiste": "Kool & The Gang", "label": "Mercury Universal Music", "compositeurs": "James Taylor, Ronald Bell, Kool & The Gang", "annee": 1985},
  {"url": "https://files.catbox.moe/e6n410.mp4", "titre": "It Ain't Over 'Til It's Over", "artiste": "Lenny Kravitz", "label": "Virgin Virgin", "compositeurs": "Lenny Kravitz", "annee": 1991},
  {"url": "https://files.catbox.moe/9rnwhq.mp4", "titre": "La Chanson Des Restos", "artiste": "Les Enfoires", "label": "Columbia Sony Music", "compositeurs": "Jean-Jacques Goldman", "annee": 1986},
  {"url": "https://files.catbox.moe/i1pu1q.mp4", "titre": "Marcia Baila", "artiste": "Les Rita Mitsouko", "label": "Because Music Because Music", "compositeurs": "Catherine Ringer, Fred Chichin", "annee": 1984, "dezoom": true},
@@ -663,8 +663,8 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/qrq2fq.mp4", "titre": "Vogue", "artiste": "Madonna", "label": "WEA Warner Music France", "compositeurs": "Madonna, Shep Pettibone", "annee": 1990},
  {"url": "https://files.catbox.moe/lgyl9a.mp4", "titre": "Hung Up", "artiste": "Madonna", "label": "WEA Warner Music France", "compositeurs": "Madonna, Stuart Price", "annee": 2005},
  {"url": "https://files.catbox.moe/jpo9bt.mp4", "titre": "All I Want For Christmas Is You", "artiste": "Mariah Carey", "label": "Jivepic Sony BMG", "compositeurs": "Walter Afanasieff, Mariah Carey", "annee": 1994},
- {"url": "https://files.catbox.moe/1h6d4c.mp4", "titre": "Sexual Healing", "artiste": "Marvin Gaye", "label": "Columbia Sony Music", "compositeurs": "M.Gaye, O.Brown, D.Ritz", "annee": 1982, "dezoom": true},
- {"url": "https://files.catbox.moe/r0pnjv.mp4", "titre": "U Can't Touch This", "artiste": "MC Hammer", "label": "Capitol EMI", "compositeurs": "J.Johnson, A.Miller, MC Hammer", "annee": 1990, "dezoom": true},
+ {"url": "https://files.catbox.moe/1h6d4c.mp4", "titre": "Sexual Healing", "artiste": "Marvin Gaye", "label": "Columbia Sony Music", "compositeurs": "Marvin Gaye, Odell Brown, David Ritz", "annee": 1982, "dezoom": true},
+ {"url": "https://files.catbox.moe/r0pnjv.mp4", "titre": "U Can't Touch This", "artiste": "MC Hammer", "label": "Capitol EMI", "compositeurs": "James Johnson, Alonzo Miller, MC Hammer", "annee": 1990, "dezoom": true},
  {"url": "https://files.catbox.moe/pnz4sw.mp4", "titre": "Love Never Felt So Good", "artiste": "Michael Jackson & Justin Timberlake", "label": "Jivepic Sony BMG", "compositeurs": "Paul Anka, Michael Jackson", "annee": 2014, "dezoom": true},
  {"url": "https://files.catbox.moe/m3u7fz.mp4", "titre": "Gone Too Soon", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Larry Grossman, Buz Kohan", "annee": 1993, "dezoom": true},
  {"url":"https://files.catbox.moe/if6ndn.mp4","titre":"Don't Stop 'Til You Get Enough","artiste":"Michael Jackson","label":"Jivepic Sony Music","compositeurs":"Michael Jackson, Greg Philliganes","annee":1979},
@@ -686,7 +686,7 @@ const playlistSource = [
  {"url":"https://files.catbox.moe/t79ksg.mp4","titre":"Heal The World","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"Michael Jackson","annee":1992},
  {"url":"https://files.catbox.moe/zq0z2a.mp4","titre":"Who Is It","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"Michael Jackson","annee":1992},
  {"url":"https://files.catbox.moe/zxpxs6.mp4","titre":"Jam","artiste":"Michael Jackson","label":"Jivepic Sony Music","compositeurs":"M.Jackson, T.Riley, B.Swedien, R.Moore","annee":1992},
- {"url": "https://files.catbox.moe/7oe3z9.mp4", "titre": "Remember The Time", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "M.Jackson, T.Riley, B.Belle", "annee": 1992},
+ {"url": "https://files.catbox.moe/7oe3z9.mp4", "titre": "Remember The Time", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Michael Jackson, Teddy Riley, Bernard Belle", "annee": 1992},
  {"url":"https://files.catbox.moe/ftxa98.mp4","titre":"Give In To Me","artiste":"Michael Jackson","label":"Jivepic Sony Music","compositeurs":"Michael Jackson, Bill Bottrell","annee":1993},
  {"url":"https://files.catbox.moe/i2t4jn.mp4","titre":"Will You Be There","artiste":"Michael Jackson","label":"Jivepic Sony Music","compositeurs":"Michael Jackson","annee":1993},
  {"url":"https://files.catbox.moe/n147xz.mp4","titre":"You Are Not Alone","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"R. Kelly","annee":1995},
@@ -696,7 +696,7 @@ const playlistSource = [
  {"url":"https://files.catbox.moe/ra3os7.mp4","titre":"Stranger In Moscow","artiste":"Michael Jackson","label":"Jivepic Sony Music","compositeurs":"Michael Jackson","annee":1996},
  {"url": "https://files.catbox.moe/df0xtv.mp4", "titre": "Ghosts", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Michael Jackson, Teddy Riley", "annee": 1997},
  {"url":"https://files.catbox.moe/whnz8i.mp4","titre":"Blood On The Dance Floor","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"Michael Jackson, Teddy Riley","annee":1997},
- {"url":"https://files.catbox.moe/k93lo1.mp4","titre":"You Rock My World","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"M.Jackson, R.Jerkins, F.Jerkins III","annee":2002},
+ {"url":"https://files.catbox.moe/k93lo1.mp4","titre":"You Rock My World","artiste":"Michael Jackson","label":"Jivepic Sony BMG","compositeurs":"Michael Jackson, Rodney Jerkins, Fred Jerkins III","annee":2002},
  {"url": "https://files.catbox.moe/sr456s.mp4", "titre": "This Is It", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Michael Jackson", "annee": 2009},
  {"url": "https://files.catbox.moe/wb0kyp.mp4", "titre": "Love Never Felt So Good", "artiste": "Michael Jackson", "label": "Jivepic Sony BMG", "compositeurs": "Paul Anka, Michael Jackson", "annee": 2014},
  {"url":"https://files.catbox.moe/asxwow.mp4","titre":"Scream","artiste":"Michael Jackson feat. Janet Jackson","label":"Jivepic Sony Music","compositeurs":"Michael Jackson","annee":1995},
@@ -729,14 +729,14 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/zu5d54.mp4", "titre": "Innamoramento", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, Laurent Boutonnat", "annee": 2000, "dezoom": true},
  {"url": "https://files.catbox.moe/p4vpzt.mp4", "titre": "C'est Une Belle Journee", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, Laurent Boutonnat", "annee": 2002},
  {"url": "https://files.catbox.moe/xb0yk1.mp4", "titre": "Peut Etre Toi", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, Laurent Boutonnat", "annee": 2006, "dezoom": true},
- {"url": "https://files.catbox.moe/846y3s.mp4", "titre": "Oui Mais... Non Live", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "M.Farmer, RedOne, J.Joker", "annee": 2024},
- {"url": "https://files.catbox.moe/qu026g.mp4", "titre": "Oui Mais... Non", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "M.Farmer, RedOne, J.Joker", "annee": 2010, "dezoom": true},
+ {"url": "https://files.catbox.moe/846y3s.mp4", "titre": "Oui Mais... Non Live", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, RedOne, Jimmy Joker", "annee": 2024},
+ {"url": "https://files.catbox.moe/qu026g.mp4", "titre": "Oui Mais... Non", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, RedOne, Jimmy Joker", "annee": 2010, "dezoom": true},
  {"url": "https://files.catbox.moe/tfazoz.mp4", "titre": "Du Temps", "artiste": "Mylene Farmer", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, Laurent Boutonnat", "annee": 2011, "dezoom": true},
  {"url": "https://files.catbox.moe/suhao0.mp4", "titre": "Rolling Stone", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "M.Farmer,Feder, A.Zimmerman, Q.Seguaud, P.Hoppe, K.Sawford, J.Iser, A.Hicklin", "annee": 2018, "dezoom": true},
- {"url": "https://files.catbox.moe/h3kmfh.mp4", "titre": "Sentimentale", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "M.Farmer, Feder, Q.Segaud", "annee": 2018, "dezoom": true},
- {"url": "https://files.catbox.moe/jnss7k.mp4", "titre": "Des Larmes", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "M.Farmer, M.Del Rio, LP", "annee": 2019, "dezoom": true},
+ {"url": "https://files.catbox.moe/h3kmfh.mp4", "titre": "Sentimentale", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Feder, Quentin Segaud", "annee": 2018, "dezoom": true},
+ {"url": "https://files.catbox.moe/jnss7k.mp4", "titre": "Des Larmes", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Mike Del Rio, LP", "annee": 2019, "dezoom": true},
  {"url": "https://files.catbox.moe/7hvypc.mp4", "titre": "M'Effondre Live", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Moby", "annee": 2019, "dezoom": true},
- {"url": "https://files.catbox.moe/lwtfvk.mp4", "titre": "L'Ame Dans L'Eau", "artiste": "Mylene Farmer", "label": "Stuffed Monkey SME France", "compositeurs": "M.Farmer, J.Burr, A.Richardson", "annee": 2020, "dezoom": true},
+ {"url": "https://files.catbox.moe/lwtfvk.mp4", "titre": "L'Ame Dans L'Eau", "artiste": "Mylene Farmer", "label": "Stuffed Monkey SME France", "compositeurs": "Mylene Farmer, Jonathan Burr, Adam Richardson", "annee": 2020, "dezoom": true},
  {"url": "https://files.catbox.moe/hdhulc.mp4", "titre": "A Tout Jamais", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Woodkid", "annee": 2022, "dezoom": true},
  {"url": "https://files.catbox.moe/f3l7hy.mp4", "titre": "Rallumer Les Etoiles", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Moby", "annee": 2023, "dezoom": true},
  {"url": "https://files.catbox.moe/1khoym.mp4", "titre": "Que Je Devienne... Live", "artiste": "Mylene Farmer", "label": "Stuffed Monkey Sony Music", "compositeurs": "Mylene Farmer, Woodkid", "annee": 2024},
@@ -746,10 +746,10 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/1k8epm.mp4", "titre": "Stolen Car", "artiste": "Mylene Farmer Feat. Sting", "label": "Polydor Universal Music", "compositeurs": "Mylene Farmer, Sting", "annee": 2015, "dezoom": true},
  {"url": "https://files.catbox.moe/6ukksh.mp4", "titre": "L'Amour A La Plage", "artiste": "Niagara", "label": "Polydor Universal", "compositeurs": "Muriel Laporte", "annee": 1986, "dezoom": true},
  {"url": "https://files.catbox.moe/rl3h7w.mp4", "titre": "Enola Gay", "artiste": "Orchestral Manoeuvres In The Dark", "label": "Virgin Virgin", "compositeurs": "Andy McCluskey", "annee": 1980},
- {"url": "https://files.catbox.moe/0otqq6.mp4", "titre": "Forget Me Nots", "artiste": "Patrice Rushen", "label": "WEA Warner Music", "compositeurs": "P.Rushen, F.Washington, T.McFaddin", "annee": 1982, "dezoom": true},
+ {"url": "https://files.catbox.moe/0otqq6.mp4", "titre": "Forget Me Nots", "artiste": "Patrice Rushen", "label": "WEA Warner Music", "compositeurs": "Patrice Rushen, Freddie Washington, Terri McFaddin", "annee": 1982, "dezoom": true},
  {"url": "https://files.catbox.moe/ym004x.mp4", "titre": "In The Air Tonight", "artiste": "Phil Collins", "label": "Atlantic Warner Music France", "compositeurs": "Phil Collins", "annee": 1981},
  {"url": "https://files.catbox.moe/ll1v0v.mp4", "titre": "Another Day In Paradise", "artiste": "Phil Collins", "label": "Atlantic Warner Music France", "compositeurs": "Phil Collins", "annee": 1989},
- {"url": "https://files.catbox.moe/3ppj7n.mp4", "titre": "Easy Lover", "artiste": "Philip Bailey & Phil Collins", "label": "Columbia SME France", "compositeurs": "P.Bailey, P.Collins, N.East", "annee": 1984, "dezoom": true},
+ {"url": "https://files.catbox.moe/3ppj7n.mp4", "titre": "Easy Lover", "artiste": "Philip Bailey & Phil Collins", "label": "Columbia SME France", "compositeurs": "Philip Bailey, Phil Collins, Nathan East", "annee": 1984, "dezoom": true},
  {"url": "https://files.catbox.moe/6h4epk.mp4", "titre": "Bohemian Rhapsody", "artiste": "Queen", "label": "Capitol EMI Music France", "compositeurs": "Freddie Mercury", "annee": 1975},
  {"url": "https://files.catbox.moe/1p34go.mp4", "titre": "Don't Stop Me Now", "artiste": "Queen", "label": "Capitol EMI Music France", "compositeurs": "Freddie Mercury", "annee": 1979},
  {"url": "https://files.catbox.moe/qzil55.mp4", "titre": "Another One Bites The Dust", "artiste": "Queen", "label": "Capitol EMI Music France", "compositeurs": "John Deacon", "annee": 1980},
@@ -759,7 +759,7 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/eychdf.mp4", "titre": "The Show Must Go On", "artiste": "Queen", "label": "Capitol EMI Music France", "compositeurs": "Brian May", "annee": 1991},
  {"url": "https://files.catbox.moe/emk0iu.mp4", "titre": "Ghostbusters", "artiste": "Ray Parker Jr.", "label": "SME France Sony Music", "compositeurs": "Ray Parker Jr.", "annee": 1984, "dezoom": true},
  {"url": "https://files.catbox.moe/df6zze.mp4", "titre": "Mistral Gagnant", "artiste": "Renaud", "label": "Virgin Records Universal Music", "compositeurs": "Renaud Sechan", "annee": 1985},
- {"url": "https://files.catbox.moe/6ky8k0.mp4", "titre": "Never Gonna Give You Up", "artiste": "Rick Astley", "label": "RCA Music Group Sony BMG", "compositeurs": "M.Stock, M.Aitken, P.Waterman", "annee": 1987},
+ {"url": "https://files.catbox.moe/6ky8k0.mp4", "titre": "Never Gonna Give You Up", "artiste": "Rick Astley", "label": "RCA Music Group Sony BMG", "compositeurs": "Mike Stock, Matt Aitken, Pete Waterman", "annee": 1987},
  {"url": "https://files.catbox.moe/e35r43.mp4", "titre": "Somebody's Watching Me", "artiste": "Rockwell", "label": "Motown Universal", "compositeurs": "Rockwell", "annee": 1984},
  {"url": "https://files.catbox.moe/hbnmy9.mp4", "titre": "Smooth Operator", "artiste": "Sade", "label": "Epic Records Sony Music", "compositeurs": "Sade Adu, Ray St. John", "annee": 1984},
  {"url": "https://files.catbox.moe/fjqwro.mp4", "titre": "Don't You (Forget About Me)", "artiste": "Simple Minds", "label": "Virgin Virgin", "compositeurs": "Simple Minds", "annee": 1985, "dezoom": true},
@@ -767,7 +767,7 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/389shd.mp4", "titre": "Something Got Me Started", "artiste": "Simply Red", "label": "Warner Warner Music France", "compositeurs": "Mick Hucknall, Fritz McIntyre", "annee": 1991},
  {"url": "https://files.catbox.moe/0lqjtd.mp4", "titre": "Stars", "artiste": "Simply Red", "label": "Warner Warner Music France", "compositeurs": "Mick Hucknall", "annee": 1991},
  {"url": "https://files.catbox.moe/llr739.mp4", "titre": "Nothing Compares 2 U", "artiste": "Sinead O'Connor", "label": "EMI Music EMI Music", "compositeurs": "Prince", "annee": 1990,"dezoom": true},
- {"url": "https://files.catbox.moe/k35vyh.mp4", "titre": "Rhythm Is A Dancer", "artiste": "Snap!", "label": "BMG France Sony BMG", "compositeurs": "B.Benitez, J.Virgo Garrett III, T.Austin", "annee": 1992, "dezoom": true},
+ {"url": "https://files.catbox.moe/k35vyh.mp4", "titre": "Rhythm Is A Dancer", "artiste": "Snap!", "label": "BMG France Sony BMG", "compositeurs": "Benito Benitez, John Virgo Garrett III, Thea Austin", "annee": 1992, "dezoom": true},
  {"url": "https://files.catbox.moe/lwm17l.mp4", "titre": "Wannabe", "artiste": "Spice Girls", "label": "Virgin EMI Music France", "compositeurs": "Spice Girls", "annee": 1996},
  {"url": "https://files.catbox.moe/y9mwfn.mp4", "titre": "Part-Time Lover", "artiste": "Stevie Wonder", "label": "Tamla Universal Music", "compositeurs": "Stevie Wonder", "annee": 1985},
  {"url": "https://files.catbox.moe/zevpa1.mp4", "titre": "It's Probably Me", "artiste": "Sting & Eric Clapton", "label": "Polydor Universal Music", "compositeurs": "Sting, E.Clapton, M.Kamen, D.Sanborn", "annee": 1992},
@@ -798,7 +798,7 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/4c8m0s.mp4", "titre": "Kingston Town", "artiste": "UB40", "label": "One Records / Polydor Universal Music", "compositeurs": "Kentrick Patrick", "annee": 1989, "dezoom":true},
  {"url": "https://files.catbox.moe/f6zcrj.mp4", "titre": "We Are The World", "artiste": "USA For Africa", "label": "Columbia Sony BMG", "compositeurs": "Michael Jackson, Lionel Richie", "annee": 1985, "dezoom": true},
  {"url": "https://files.catbox.moe/1wjke7.mp4", "titre": "Joe Le Taxi", "artiste": "Vanessa Paradis", "label": "Barclay Universal Music", "compositeurs": "Etienne Roda-Gil, Franck Langolff", "annee": 1987},
- {"url": "https://files.catbox.moe/dvwd57.mp4", "titre": "Fade To Grey", "artiste": "Visage", "label": "Barclay Universal Music", "compositeurs": "B.Currie, C.Payne, M.Ure", "annee": 1980},
+ {"url": "https://files.catbox.moe/dvwd57.mp4", "titre": "Fade To Grey", "artiste": "Visage", "label": "Barclay Universal Music", "compositeurs": "Billy Currie, Chris Payne, Midge Ure", "annee": 1980},
  {"url": "https://files.catbox.moe/yyp68i.mp4", "titre": "Alane", "artiste": "Wes", "label": "SME France Sony Music", "compositeurs": "Wes Madiko", "annee": 1997, "dezoom": true},
  {"url": "https://files.catbox.moe/xhssqv.mp4", "titre": "Everything She Wants", "artiste": "Wham!", "label": "Jivepic Sony BMG", "compositeurs": "George Michael", "annee": 1984},
  {"url": "https://files.catbox.moe/49u5cf.mp4", "titre": "Wake Me Up Before You Go-Go", "artiste": "Wham!", "label": "Jivepic Sony BMG", "compositeurs": "George Michael", "annee": 1984},
@@ -808,9 +808,9 @@ const playlistSource = [
  {"url": "https://files.catbox.moe/0he17y.mp4", "titre": "I Will Always Love You", "artiste": "Whitney Houston", "label": "RCA Music Group Sony BMG", "compositeurs": "Dolly Parton", "annee": 1992},
  {"url": "https://files.catbox.moe/ah540n.mp4", "titre": "I'm Every Woman", "artiste": "Whitney Houston", "label": "RCA Music Group Sony BMG", "compositeurs": "Nickolas Ashford, Valerie Simpson", "annee": 1993},
  {"url": "https://files.catbox.moe/4ucd7o.mp4", "titre": "It's Not Right But It's Okay", "artiste": "Whitney Houston", "label": "RCA Music Group Sony BMG", "compositeurs": "L.Daniels, R.Jerkins, F.Jerkins III, I.Phillips, T.Estes", "annee": 1999},
- {"url": "https://files.catbox.moe/cd3ums.mp4", "titre": "Scream And Shout", "artiste": "Will I Am Feat. Britney Spears", "label": "Polydor Universal Music", "compositeurs": "W.Adams, J.Baptiste, J.Martens", "annee": 2012, "dezoom": true},
+ {"url": "https://files.catbox.moe/cd3ums.mp4", "titre": "Scream And Shout", "artiste": "Will I Am Feat. Britney Spears", "label": "Polydor Universal Music", "compositeurs": "William Adams, Jean Baptiste, Jef Martens", "annee": 2012, "dezoom": true},
  {"url": "https://files.catbox.moe/gsm9sf.mp4", "titre": "Don't Go", "artiste": "Yazoo", "label": "RCA Group Sony BMG", "compositeurs": "Vince Clark", "annee": 1982},
- {"url": "https://files.catbox.moe/dqc50l.mp4", "titre": "Je Suis Un Homme", "artiste": "Zazie", "label": "Mercury Universal Music", "compositeurs": "Zazie, J-P.Pilot, P.Paradis", "annee": 2007},
+ {"url": "https://files.catbox.moe/dqc50l.mp4", "titre": "Je Suis Un Homme", "artiste": "Zazie", "label": "Mercury Universal Music", "compositeurs": "Zazie, Jean-Pierre Pilot, Philippe Paradis", "annee": 2007},
  {"url": "https://files.catbox.moe/n3bhnj.mp4", "titre": "Maldon", "artiste": "Zouk Machine", "label": "Ariola Sony Music", "compositeurs": "Guy Houllier, Yves Honore", "annee": 1990},
 ];
 
@@ -997,7 +997,7 @@ function ltBottomWidth(w) {
 
 /* Affiche une ligne du bandeau bas en fondu (0 = titre, 1 = compositeurs/label/année) */
 function ltShow(idx, instant) {
-  const items = [document.getElementById('ltItem0'), document.getElementById('ltItem1')];
+  const items = [document.getElementById('ltItem0'), document.getElementById('ltItem1'), document.getElementById('ltItem2')];
   items.forEach((el, i) => {
     if (instant) el.style.transition = 'none';
     el.classList.toggle('show', i === idx);
@@ -1042,7 +1042,6 @@ function triggerLowerThird() {
     current.compositeurs ? current.compositeurs : 'Compositeur inconnu';
   document.getElementById('ltLabel').textContent = current.label;
   document.getElementById('ltYear').textContent = current.annee;
-  document.getElementById('ltItem2').firstElementChild.textContent = current.titre;
 
   const lt = document.getElementById('lowerThird');
   const bottom = document.getElementById('ltBottom');
@@ -1064,26 +1063,24 @@ function triggerLowerThird() {
   /* Dépliement des deux barres de gauche à droite */
   ltStartTimer = setTimeout(() => lt.classList.add('active'), 60);
 
-  /* Défilement : titre → compositeurs + label/année côte à côte → titre */
+  /* Défilement (2,5 s chacun) : titre → compositeur → label + année → titre */
+  const ltSequence = [0, 1, 2, 0];
   let step = 0;
   ltStep = 0;
   ltRollInterval = setInterval(() => {
     step++;
     ltStep = step;
-
-    if (step <= 2) {
-      const prevW = widthsArray[step - 1];
-      const nextW = widthsArray[step];
-      /* la fenêtre prend la largeur du plus large des deux le temps du défilement */
-      bottom.style.width = ltBottomWidth(Math.max(prevW, nextW));
-      ltShow(step === 1 ? 1 : 0);   /* fondu : titre → compositeurs → titre */
-      clearTimeout(ltSwapTimer);
-      ltSwapTimer = setTimeout(() => {
-        bottom.style.width = ltBottomWidth(nextW);
-      }, 460);
-    }
-    if (step === 2) clearInterval(ltRollInterval);
-  }, 3000);   /* 3 s titre → 3 s compositeur/label/année → 4 s titre (total 10 s) */
+    const idx = ltSequence[step];
+    const prevW = widthsArray[ltSequence[step - 1]];
+    const nextW = widthsArray[idx];
+    bottom.style.width = ltBottomWidth(Math.max(prevW, nextW));
+    ltShow(idx);   /* fondu enchaîné */
+    clearTimeout(ltSwapTimer);
+    ltSwapTimer = setTimeout(() => {
+      bottom.style.width = ltBottomWidth(nextW);
+    }, 460);
+    if (step >= ltSequence.length - 1) clearInterval(ltRollInterval);
+  }, 2500);
 
   /* Durée d'affichage */
   ltTimer = setTimeout(closeLowerThird, SHOW_DURATION * 1000);
@@ -1098,7 +1095,7 @@ function closeLowerThird() {
 
   const lt = document.getElementById('lowerThird');
   const bottom = document.getElementById('ltBottom');
-  bottom.style.width = ltBottomWidth(widthsArray[ltStep] || widthsArray[0]);
+  bottom.style.width = ltBottomWidth(widthsArray[[0,1,2,0][ltStep]] || widthsArray[0]);
 
   lt.classList.remove('active');
 
