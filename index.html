@@ -170,6 +170,11 @@ button {
   margin-left: calc(8 * var(--u));
 }
 
+/* Pendant un jingle : ni heure ni logo */
+body.jingle-on #parisTime,
+body.jingle-on #clockIntro,
+body.jingle-on #logo { visibility: hidden; }
+
 /* LOGO (même place, même taille que sur la photo) */
 #logo {
   position: absolute;
@@ -843,13 +848,25 @@ const JINGLES = [
 ];
 const SONGS_BETWEEN_JINGLES = 2;
 let songsSinceJingle = 0;
-const randomJingle = () => JINGLES[Math.floor(Math.random() * JINGLES.length)];
-let nextJingle = randomJingle();
+/* Tirage sans répétition : tous les jingles passent une fois avant qu'un seul revienne */
+let jingleBag = [];
+let lastJingle = null;
+function pickJingle() {
+  if (!jingleBag.length) {
+    jingleBag = [...JINGLES];
+    shuffle(jingleBag);
+    // jamais deux fois de suite le même, même au changement de tour
+    if (jingleBag.length > 1 && jingleBag[0] === lastJingle) jingleBag.push(jingleBag.shift());
+  }
+  lastJingle = jingleBag.shift();
+  return lastJingle;
+}
+let nextJingle = pickJingle();
 
 function playJingle() {
   songsSinceJingle = 0;
   const url = nextJingle;
-  nextJingle = randomJingle();
+  nextJingle = pickJingle();
   const v = getEl(url, 'auto');
   if (v.error) { dropEl(url); loadVideo(currentIndex); return; }  // jingle indisponible : chanson suivante
   v._jingle = true;
@@ -982,6 +999,7 @@ function activate(v, item) {
   v.style.objectFit = item.dezoom ? 'contain' : 'cover';
   v.classList.add('pv-active');
   resetLowerThird();
+  document.body.classList.toggle('jingle-on', !!item.jingle);   // cache heure + logo pendant un jingle
   if (!item.jingle) triggerClockIntro();
   v.play().catch(() => {});
 }
