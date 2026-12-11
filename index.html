@@ -67,7 +67,7 @@ button {
 }
 
 /* ── SEARCH ── */
-#searchWrapper { position: relative; }
+#searchWrapper { position: relative; display: none; } /* pas de recherche sur une chaîne en direct */
 #searchInput {
   background: rgba(0,0,0,0.6); color: white;
   border: 1px solid rgba(255,255,255,0.2);
@@ -891,20 +891,10 @@ let warmQueue = [], warmRunning = 0, warmStarted = false;
 function makePv() {
   const v = document.createElement('video');
   v.className = 'pv';
-  v.playsInline = true; v.controls = true; v.muted = true;
+  v.playsInline = true; v.controls = false; v.muted = true;
   v.addEventListener('ended', onEnded);
   v.addEventListener('timeupdate', onTimeUpdate);
-  v.addEventListener('error', () => { if (v === player && v._jingle) loadVideo(currentIndex); });
-  // Sécurité : un clip doit TOUJOURS démarrer à 0 s
-  const forceZero = () => {
-    if (v === player && v._fix && v.currentTime > 0.25) {
-      v._fix = false;
-      console.warn('Clip démarré à', v.currentTime.toFixed(1), 's → retour à 0 :', v._url);
-      try { v.currentTime = 0; } catch (e) {}
-    }
-  };
-  v.addEventListener('loadedmetadata', forceZero);
-  v.addEventListener('playing', () => { forceZero(); v._fix = false; });
+  v.addEventListener('error', () => { if (v === player) caler(true); });
   document.body.insertBefore(v, document.getElementById('tvFrame'));
   return v;
 }
@@ -983,7 +973,106 @@ function pump() {
   }
 }
 
-function activate(v, item) {
+/* ══════════ CHAÎNE TV EN DIRECT (heure de Paris) ══════════ */
+/* Programmes à heure fixe : "HH:MM": "titre exact de la playlist" */
+const PROGRAMME = {
+  "14:00": "Easy Lover"
+};
+const durees = new Map();   // url -> durée en secondes
+let onAir = null;           // { key, i } : ce qui passe à l'antenne
+
+function parisNow() {
+  const d = new Date();
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(d);
+  const g = t => p.find(x => x.type === t).value;
+  return { jour: `${g('year')}-${g('month')}-${g('day')}`,
+           s: +g('hour') * 3600 + +g('minute') * 60 + +g('second') + d.getMilliseconds() / 1000 };
+}
+
+/* Tranche en cours : chaque heure pile + chaque programme fixe. Même ordre pour tout le monde. */
+let cache = {};
+function tranche() {
+  const { jour, s } = parisNow();
+  const fixes = {};
+  for (const [hm, t] of Object.entries(PROGRAMME)) { const [a, b] = hm.split(':').map(Number); fixes[a * 3600 + b * 60] = t; }
+  const debut = Math.max(Math.floor(s / 3600) * 3600, ...Object.keys(fixes).map(Number).filter(x => x <= s));
+  const key = jour + '/' + debut;
+  if (cache.key !== key) {
+    let graine = 0;
+    for (const c of key) graine = (Math.imul(graine, 31) + c.charCodeAt(0)) | 0;
+    const alea = () => {
+      graine = (graine + 0x6D2B79F5) | 0;
+      let t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const songs = [...playlistSource];
+    for (let i = songs.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [songs[i], songs[j]] = [songs[j], songs[i]]; }
+    const titre = (fixes[debut] || '').toLowerCase();
+    const k = songs.findIndex(x => x.titre.toLowerCase() === titre);
+    if (k > 0) songs.unshift(...songs.splice(k, 1));
+    const liste = [];
+    songs.forEach((x, n) => {
+      liste.push(x);
+      if (n % SONGS_BETWEEN_JINGLES === SONGS_BETWEEN_JINGLES - 1)
+        liste.push({ url: JINGLES[Math.floor(n / SONGS_BETWEEN_JINGLES) % JINGLES.length], jingle: true });
+    });
+    cache = { key, liste };
+  }
+  return { key, liste: cache.liste, ecoule: s - debut };
+}
+
+function lireDuree(item) {
+  if (item.duree) durees.set(item.url, item.duree);
+  if (durees.has(item.url)) return Promise.resolve();
+  return new Promise(ok => {
+    const v = document.createElement('video');
+    const fin = d => { clearTimeout(t); durees.set(item.url, d > 0 && isFinite(d) ? d : (item.jingle ? 10 : 240)); v.removeAttribute('src'); v.load(); ok(); };
+    const t = setTimeout(() => fin(0), 12000);
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => fin(v.duration);
+    v.onerror = () => fin(0);
+    v.src = item.url;
+  });
+}
+
+/* Trouve le clip à l'antenne ; charge seulement les durées nécessaires */
+async function position() {
+  for (;;) {
+    const t = tranche();
+    let reste = t.ecoule, i = 0;
+    while (i < t.liste.length && durees.has(t.liste[i].url) && reste >= durees.get(t.liste[i].url)) reste -= durees.get(t.liste[i++].url);
+    if (i >= t.liste.length) i = t.liste.length - 1;
+    if (durees.has(t.liste[i].url)) return { key: t.key, liste: t.liste, i, offset: reste };
+    await Promise.all(t.liste.slice(i, i + 6).map(lireDuree));
+  }
+}
+
+function diffuser(p, i, offset) {
+  onAir = { key: p.key, i };
+  playlist = p.liste;          // le bandeau lit le titre ici
+  currentIndex = i;
+  const item = p.liste[i];
+  if (offset <= 5) offset = 0; // quelques secondes de retard : on reprend au début
+  const v = getEl(item.url, 'auto');
+  v._jingle = !!item.jingle;
+  activate(v, item, offset);
+  p.liste.slice(i + 1, i + 3).forEach(x => { boost(x.url); lireDuree(x); });
+}
+
+let calage = false;
+async function caler(fini) {
+  if (calage) return;
+  calage = true;
+  const p = await position();
+  calage = false;
+  if (!onAir || onAir.key !== p.key) diffuser(p, p.i, p.offset);   // nouvelle tranche
+  else if (fini) diffuser(p, Math.max(p.i, onAir.i + 1) % p.liste.length, 0); // clip suivant : toujours du début
+  else if (p.i > onAir.i + 1) diffuser(p, p.i, p.offset);          // gros retard (veille, pause) : retour au direct
+}
+
+function activate(v, item, offset = 0) {
   const old = player;
   if (old && old !== v) {
     old.pause();
@@ -992,10 +1081,10 @@ function activate(v, item) {
     try { old.currentTime = 0; } catch (e) {}   // prêt à repartir du début s'il est rejoué
   }
   player = v;
-  v._fix = true;
   v.preload = 'auto';
   v.muted = false;
-  try { v.currentTime = 0; } catch (e) {}
+  const aller = () => { try { v.currentTime = offset; } catch (e) {} };
+  if (v.readyState >= 1) aller(); else v.addEventListener('loadedmetadata', aller, { once: true });
   v.style.objectFit = item.dezoom ? 'contain' : 'cover';
   v.classList.add('pv-active');
   resetLowerThird();
@@ -1024,12 +1113,7 @@ function prefetchForSearch(item) {
 }
 
 function onEnded(e) {
-  if (e.target !== player) return;
-  if (player._jingle) { loadVideo(currentIndex); return; }   // fin du jingle : chanson suivante
-  currentIndex++;
-  songsSinceJingle++;
-  if (songsSinceJingle >= SONGS_BETWEEN_JINGLES) playJingle();
-  else loadVideo(currentIndex);
+  if (e.target === player) caler(true);
 }
 
 /* ── GESTION DU LOWER THIRD (style rétro 3D) ── */
@@ -1170,10 +1254,18 @@ function onTimeUpdate(e) {
 }
 
 /* ── SPLASH ── */
-document.getElementById('splashBtn').addEventListener('click', () => {
+const splashBtn = document.getElementById('splashBtn');
+splashBtn.disabled = true;
+splashBtn.textContent = 'Connexion au direct…';
+position().then(() => { splashBtn.disabled = false; splashBtn.textContent = '▶ REGARDER'; });
+splashBtn.addEventListener('click', async () => {
+  const p = await position();
   document.getElementById('splash').style.display = 'none';
-  initPlaylist();
+  diffuser(p, p.i, p.offset);
+  setInterval(() => caler(false), 1000);
 });
+/* Un clic sur l'image relance la lecture si le navigateur l'a mise en pause */
+document.addEventListener('click', () => { if (onAir && player.paused) player.play().catch(() => {}); });
 
 /* ── MOTEUR DE RECHERCHE ── */
 (function(){
