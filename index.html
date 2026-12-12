@@ -1068,14 +1068,34 @@ function diffuser(p, i, offset) {
 }
 
 let calage = false;
+/* Règle : un clip qui est en train de jouer n'est JAMAIS coupé.
+   Le changement de programmation attend la fin du clip en cours. */
 async function caler(fini) {
   if (calage) return;
   calage = true;
   const p = await position();
   calage = false;
-  if (!onAir || onAir.key !== p.key) diffuser(p, p.i, p.offset);   // nouvelle tranche
-  else if (fini) diffuser(p, Math.max(p.i, onAir.i + 1) % p.liste.length, 0); // clip suivant : toujours du début
-  else if (p.i > onAir.i + 1) diffuser(p, p.i, p.offset);          // gros retard (veille, pause) : retour au direct
+  if (!onAir) return diffuser(p, p.i, p.offset);
+  if (player.ended) fini = true;
+  if (!fini && !player.paused) return;                 // le clip joue : on le laisse finir
+  const memeTranche = onAir.key === p.key;
+  if (!fini) {                                         // vidéo en pause : retour au direct si besoin
+    if (!memeTranche || p.i > onAir.i + 1) diffuser(p, p.i, p.offset);
+    return;
+  }
+  const suivant = memeTranche ? onAir.i + 1 : 0;       // nouvelle tranche : depuis son premier titre
+  if (p.i > suivant + 2) diffuser(p, p.i, p.offset);   // très gros retard : retour au direct
+  else diffuser(p, suivant % p.liste.length, 0);       // clip suivant, depuis le début
+}
+
+/* Sécurité : si un clip reste figé 20 secondes, on passe au suivant */
+let dernierTemps = -1, secondesFigees = 0;
+function surveiller() {
+  const fige = !player.paused && player.currentTime === dernierTemps;
+  dernierTemps = player.currentTime;
+  secondesFigees = fige ? secondesFigees + 1 : 0;
+  if (secondesFigees >= 20) { secondesFigees = 0; caler(true); }
+  else caler(false);
 }
 
 function activate(v, item, offset = 0) {
@@ -1268,7 +1288,7 @@ splashBtn.addEventListener('click', async () => {
   const p = await position();
   document.getElementById('splash').style.display = 'none';
   diffuser(p, p.i, p.offset);
-  setInterval(() => caler(false), 1000);
+  setInterval(surveiller, 1000);
 });
 /* Un clic sur l'image relance la lecture si le navigateur l'a mise en pause */
 document.addEventListener('click', () => { if (onAir && player.paused) player.play().catch(() => {}); });
