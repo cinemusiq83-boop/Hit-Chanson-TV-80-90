@@ -47,6 +47,11 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
   pointer-events: none;
 }
 
+/* ── BOUTON PLEIN ÉCRAN : masqué en version app mobile (écran tactile ou app installée) ── */
+@media (pointer: coarse), (display-mode: standalone), (display-mode: fullscreen) {
+  #fullscreenBtn { display: none !important; }
+}
+
 /* ── CONTROLS ── */
 #controls {
   position: absolute;
@@ -1395,10 +1400,15 @@ document.addEventListener('click', () => { if (onAir && player.paused) player.pl
 })();
 
 /* ── FULLSCREEN ── */
-document.getElementById('fullscreenBtn').addEventListener('click', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
-});
+const fsBtn = document.getElementById('fullscreenBtn');
+if (fsBtn && document.documentElement.requestFullscreen) {
+  fsBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
+} else if (fsBtn) {
+  fsBtn.remove();
+}
 
 /* ── HORLOGE PARIS ── */
 function updateParisTime() {
