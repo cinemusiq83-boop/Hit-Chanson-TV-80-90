@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=800%2Cheight=785/image/556444011/9b2ed17e-b425-49a0-8d9e-7b857c80f896.jpg">
 <link rel="icon" type="image/jpg" href="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=800%2Cheight=785/image/556444011/9b2ed17e-b425-49a0-8d9e-7b857c80f896.jpg">
 <style>
-/* ── ÉCHELLE GLOBALE DE L'INTERFACE (logo, lower third, horloge) ──
+/* ── ÉCHELLE GLOBALE DE L'INTERFACE (logo, lower third) ──
    1.25 = équivalent du zoom navigateur à 125 %. Change cette valeur pour ajuster. */
 :root { }
 * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
@@ -102,82 +102,7 @@ button {
    --u = 1 pixel de la photo, mis à l'échelle de l'écran (défini par JS aussi)
 ══════════════════════════════════════════════════════════════ */
 
-/* HORLOGE : barre des secondes + 16 (grand) + 30 (petit, en exposant) */
-#parisTime {
-  position: absolute;
-  left: calc(167 * var(--u));
-  top: calc(87 * var(--u));
-  width: calc(129 * var(--u));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  z-index: 20;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-/* ── INTRO HORLOGE (lignes qui arrivent de la gauche) ── */
-#clockIntro {
-  position: absolute;
-  left: calc(167 * var(--u));
-  top: calc(87 * var(--u));
-  z-index: 21;
-  pointer-events: none;
-  display: none;
-}
-.ci-line {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: calc(3 * var(--u));
-  border-radius: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.ci-white { background-color: #ffffff; }
-.ci-red   { background-color: #323890; height: calc(4 * var(--u)); }
-
-#clockSecBar {
-  width: 100%;
-  height: calc(7 * var(--u));
-  background: rgba(255,255,255,0.3);
-  margin-bottom: calc(11.8 * var(--u));
-  overflow: hidden;
-}
-#clockSecFill {
-  height: 100%;
-  background: #fff;
-  transition: width 1s linear;
-}
-
-#clockDigits {
-  display: flex;
-  align-items: flex-start;
-  line-height: 1;
-}
-#clockHour {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: calc(97 * var(--u));
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
-  letter-spacing: calc(-2 * var(--u));
-  line-height: 1;
-}
-#clockMin {
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: calc(61 * var(--u));
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
-  letter-spacing: 0;
-  line-height: 1;
-  margin-top: calc(2 * var(--u));
-  margin-left: calc(8 * var(--u));
-}
-
-/* Pendant un jingle : ni heure ni logo */
-body.jingle-on #parisTime,
-body.jingle-on #clockIntro,
+/* Pendant un jingle : pas de logo */
 body.jingle-on #logo { visibility: hidden; }
 
 /* LOGO (même place, même taille que sur la photo) */
@@ -414,21 +339,6 @@ body.jingle-on #logo { visibility: hidden; }
   </div>
 </div>
 
-<div id="clockIntro">
-  <div class="ci-line ci-white"></div>
-  <div class="ci-line ci-white"></div>
-  <div class="ci-line ci-red"></div>
-  <div class="ci-line ci-white"></div>
-  <div class="ci-line ci-white"></div>
-  <div class="ci-line ci-white"></div>
-</div>
-<div id="parisTime">
-  <div id="clockSecBar"><div id="clockSecFill" style="width:0%"></div></div>
-  <div id="clockDigits">
-    <span id="clockHour">--</span>
-    <span id="clockMin">--</span>
-  </div>
-</div>
 <div id="logo"></div>
 
 <div id="lowerThird" aria-live="polite" role="status">
@@ -468,69 +378,6 @@ const LOGO_URL = "https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=sca
 document.getElementById('logo').style.backgroundImage = `url(${LOGO_URL})`;
 document.getElementById('splashLogo').src = LOGO_URL;   /* même logo que dans le lecteur */
 
-/* ── INTRO HORLOGE : dimensionnement des lignes sur la taille réelle de l'horloge ── */
-function syncClockIntroSize() {
-  const clock = document.getElementById('parisTime');
-  const intro = document.getElementById('clockIntro');
-  const rect = { width: clock.offsetWidth, height: clock.offsetHeight }; // offset* ignore la transform scale
-  intro.style.width = rect.width + 'px';
-  intro.style.height = rect.height + 'px';
-  const lines = intro.querySelectorAll('.ci-line');
-  const step = rect.height / (lines.length + 1);
-  lines.forEach((el, i) => {
-    el.style.top = (step * (i + 1)) + 'px';
-  });
-}
-
-/* ── INTRO HORLOGE : animation des lignes qui arrivent de la gauche, puis apparition de l'horloge ── */
-let clockIntroTimer1 = null;
-let clockIntroTimer2 = null;
-function triggerClockIntro() {
-  clearTimeout(clockIntroTimer1);
-  clearTimeout(clockIntroTimer2);
-
-  const clockBox = document.getElementById('parisTime');
-  const intro = document.getElementById('clockIntro');
-  const lines = intro.querySelectorAll('.ci-line');
-
-  syncClockIntroSize();
-
-  // Horloge cachée pendant l'arrivée des lignes
-  clockBox.style.transition = 'none';
-  clockBox.style.opacity = '0';
-  void clockBox.offsetWidth;
-  clockBox.style.transition = 'opacity 0.4s ease';
-
-  // Réinitialiser puis lancer les lignes
-  intro.style.transition = 'none';
-  intro.style.opacity = '1';
-  intro.style.display = 'block';
-  lines.forEach((el) => {
-    el.style.animation = 'none';
-    el.style.transform = 'scaleX(0)';
-  });
-  void intro.offsetWidth;
-  lines.forEach((el, i) => {
-    el.style.animation = `lineDraw 0.5s ease forwards ${i * 0.1}s`;
-  });
-
-  const totalDuration = lines.length * 0.1 + 0.5; // durée totale de l'arrivée des lignes
-
-  clockIntroTimer1 = setTimeout(() => {
-    // Les lignes sont arrivées : fondu vers l'horloge
-    intro.style.transition = 'opacity 0.3s ease';
-    intro.style.opacity = '0';
-    clockBox.style.opacity = '0.92';
-
-    clockIntroTimer2 = setTimeout(() => {
-      intro.style.display = 'none';
-      lines.forEach((el) => {
-        el.style.animation = 'none';
-        el.style.transform = 'scaleX(0)';
-      });
-    }, 350);
-  }, totalDuration * 1000);
-}
 /* ══════════════════════════════════════
    PLAYLIST
 ══════════════════════════════════════ */
@@ -1156,8 +1003,7 @@ function activate(v, item, offset = 0) {
   v.style.objectFit = item.dezoom ? 'contain' : 'cover';
   v.classList.add('pv-active');
   resetLowerThird();
-  document.body.classList.toggle('jingle-on', !!item.jingle);   // cache heure + logo pendant un jingle
-  if (!item.jingle) triggerClockIntro();
+  document.body.classList.toggle('jingle-on', !!item.jingle);   // cache le logo pendant un jingle
   v.play().catch(() => {});
 }
 
@@ -1428,20 +1274,6 @@ if (fsBtn && document.documentElement.requestFullscreen) {
   fsBtn.remove();
 }
 
-/* ── HORLOGE PARIS ── */
-function updateParisTime() {
-  const now = new Date();
-  const options = { timeZone: 'Europe/Paris', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-  const parts = new Intl.DateTimeFormat('fr-FR', options).formatToParts(now);
-  const get = (t) => parts.find(p => p.type === t)?.value ?? '00';
-  document.getElementById('clockHour').textContent = get('hour');
-  document.getElementById('clockMin').textContent = get('minute');
-  const sec = parseInt(get('second'), 10);
-  document.getElementById('clockSecFill').style.width = (sec / 59 * 100) + '%';
-}
-setInterval(updateParisTime, 1000);
-updateParisTime();
-
 /* ── CONTRÔLES AUTO-MASQUAGE ── */
 let hideControlsTimer = null;
 function showControls() {
@@ -1474,10 +1306,6 @@ function resizeTvFrame() {
 resizeTvFrame();
 window.addEventListener('resize', resizeTvFrame);
 window.addEventListener('orientationchange', () => setTimeout(resizeTvFrame, 100));
-
-syncClockIntroSize();
-window.addEventListener('resize', syncClockIntroSize);
-window.addEventListener('orientationchange', () => setTimeout(syncClockIntroSize, 100));
 </script>
 </body>
 </html>
