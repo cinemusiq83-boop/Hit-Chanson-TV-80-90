@@ -1200,6 +1200,25 @@ function ltBottomWidth(w) {
   return '';   /* largeur fixée en CSS (.lt-bottom) */
 }
 
+/* ── COMPOSITEURS : abrègement si la liste dépasse la largeur du bandeau ── */
+const MAX_COMPO_CHARS = 82; /* seuil : au-delà, prénoms réduits à l'initiale */
+
+/* "Michael Jackson, Quincy Jones" -> "M.Jackson, Q.Jones"
+   Les noms d'un seul mot (Madonna, S.Dallin) restent tels quels. */
+function abregerPrenoms(texte) {
+  return texte.split(',').map(nom => {
+    const mots = nom.trim().split(/\s+/);
+    if (mots.length < 2) return mots[0] || '';
+    return mots[0][0] + '.' + mots.slice(1).join(' ');
+  }).join(', ');
+}
+
+function compositeursAffiches(texte) {
+  if (!texte) return 'Compositeur inconnu';
+  if (texte.length <= MAX_COMPO_CHARS) return texte;
+  return abregerPrenoms(texte);
+}
+
 /* Affiche une ligne du bandeau bas en fondu (0 = titre, 1 = compositeurs/label/année) */
 function ltShow(idx, instant) {
   const items = [document.getElementById('ltItem0'), document.getElementById('ltItem1'), document.getElementById('ltItem2')];
@@ -1243,8 +1262,7 @@ function triggerLowerThird() {
 
   document.getElementById('ltArtistText').textContent = current.artiste;
   document.getElementById('ltItem0').firstElementChild.textContent = current.titre;
-  document.getElementById('ltCompo').textContent =
-    current.compositeurs ? current.compositeurs : 'Compositeur inconnu';
+  document.getElementById('ltCompo').textContent = compositeursAffiches(current.compositeurs);
   document.getElementById('ltLabel').textContent = current.label;
   document.getElementById('ltYear').textContent = current.annee;
 
