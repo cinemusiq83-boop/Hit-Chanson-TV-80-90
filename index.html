@@ -120,6 +120,31 @@ body.jingle-on #logo { visibility: hidden; }
   pointer-events: none;
 }
 
+/* ── EFFET ARGENTÉ : un reflet passe de gauche à droite sur le logo, toutes les 30 s ── */
+#logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  -webkit-mask-image: var(--logo-url);
+          mask-image: var(--logo-url);
+  -webkit-mask-size: contain;
+          mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  pointer-events: none;
+  animation: logoShine 30s linear infinite;
+}
+/* 0 → 2,4 s : le reflet traverse le logo ; ensuite pause jusqu'au cycle suivant */
+@keyframes logoShine {
+  0%   { background-position: 110% 0; }
+  8%   { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+
 /* ══════════════════════════════════════
    LOWER THIRD — style rétro 3D (barre blanche + barre bleue)
    Extrusion vue de dessous-gauche : face gauche + face du dessous visibles
@@ -391,6 +416,7 @@ const SHOW_DURATION = 10;
 
 const LOGO_URL = "https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;110;0;110%2Cwidth=1440%2Cheight=934/image/556440129/1cf4aec3-61ec-4e70-86c1-823ced4667ac.png";
 document.getElementById('logo').style.backgroundImage = `url(${LOGO_URL})`;
+document.getElementById('logo').style.setProperty('--logo-url', `url(${LOGO_URL})`);
 document.getElementById('splashLogo').src = LOGO_URL;   /* même logo que dans le lecteur */
 
 /* ══════════════════════════════════════
