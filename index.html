@@ -151,13 +151,11 @@ body.jingle-on #logo { visibility: hidden; }
   width: 100%;
   height: calc(var(--tf) + var(--td));
   z-index: 2;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path .55s cubic-bezier(.22, 1, .36, 1) .08s;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
-#lowerThird.active .lt-top {
-  clip-path: inset(0 0% 0 0);
-  transition-delay: 0s;
-}
+#lowerThird.active .lt-top { animation: ltReveal .55s cubic-bezier(.22, 1, .36, 1) .08s forwards; }
+#lowerThird.closing .lt-top { animation: ltHide .55s cubic-bezier(.64, 0, .78, 1) .15s both; }
 .lt-top-face {
   position: absolute;
   left: var(--td); right: 0; top: 0;
@@ -208,15 +206,14 @@ body.jingle-on #logo { visibility: hidden; }
   width: calc(1308 * var(--u));   /* LONGUEUR FIXE de la barre du bas */
   height: calc(var(--bf) + var(--bd));
   z-index: 1;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path .5s cubic-bezier(.22, 1, .36, 1) 0s,
-              width .45s cubic-bezier(.25, .8, .25, 1) 0s;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: width .45s cubic-bezier(.25, .8, .25, 1) 0s;
 }
-#lowerThird.active .lt-bottom {
-  clip-path: inset(0 0% 0 0);
-  transition: clip-path .5s cubic-bezier(.22, 1, .36, 1) .12s,
-              width .45s cubic-bezier(.25, .8, .25, 1) 0s;
-}
+#lowerThird.active .lt-bottom { animation: ltReveal .5s cubic-bezier(.22, 1, .36, 1) .23s forwards; }
+#lowerThird.closing .lt-bottom { animation: ltHide .5s cubic-bezier(.64, 0, .78, 1) 0s both; }
+#lowerThird.active .lt-window { animation: ltTextIn .2s ease .53s both; }
+#lowerThird.closing .lt-window { animation: ltTextOut .2s ease 0s both; }
 .lt-bottom-face {
   position: absolute;
   left: var(--bd); top: 0;
@@ -301,6 +298,24 @@ body.jingle-on #logo { visibility: hidden; }
 @keyframes lineDraw {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
+}
+
+/* Animations reprises du fichier preview : déploiement et rétraction gauche → droite */
+@keyframes ltReveal {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes ltHide {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+@keyframes ltTextIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ltTextOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 
 /* ── SPLASH ── */
@@ -1087,7 +1102,7 @@ function resetLowerThird() {
 
   const lt = document.getElementById('lowerThird');
   lt.style.display = 'none';
-  lt.classList.remove('active');
+  lt.classList.remove('active', 'closing');
 
   const bottom = document.getElementById('ltBottom');
   bottom.style.transition = '';
@@ -1163,10 +1178,9 @@ function closeLowerThird() {
   clearTimeout(ltSwapTimer);
 
   const lt = document.getElementById('lowerThird');
-  const bottom = document.getElementById('ltBottom');
-  bottom.style.width = ltBottomWidth(widthsArray[[0,1,2,0][ltStep]] || widthsArray[0]);
-
+  /* Pas de changement de largeur ici : la barre se rétracte à sa largeur actuelle */
   lt.classList.remove('active');
+  lt.classList.add('closing');
 
   ltOutTimer = setTimeout(resetLowerThird, 900);
 }
