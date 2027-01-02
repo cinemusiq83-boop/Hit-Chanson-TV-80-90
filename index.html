@@ -245,12 +245,12 @@ body.jingle-on #logo { visibility: hidden; }
 #lowerThird.active .lt-bottom { animation: ltReveal .5s cubic-bezier(.22, 1, .36, 1) .23s forwards; }
 #lowerThird.closing .lt-bottom { animation: ltHide .5s cubic-bezier(.64, 0, .78, 1) 0s both; }
 #lowerThird.active .lt-window { animation: ltTextIn .45s ease .5s both; }
-#lowerThird.closing .lt-window { animation: ltTextOut .35s ease 0s both; }
+#lowerThird.closing .lt-window { animation: ltTextOut .3s ease .4s both; }
 
 /* Nom de l'artiste : fondu en entrée après le déploiement, fondu en sortie avant la rétraction */
 #ltArtistText { opacity: 0; }
 #lowerThird.active #ltArtistText { animation: ltTextIn .45s ease .4s forwards; }
-#lowerThird.closing #ltArtistText { animation: ltTextOut .35s ease 0s forwards; }
+#lowerThird.closing #ltArtistText { animation: ltTextOut .3s ease .4s forwards; }
 .lt-bottom-face {
   position: absolute;
   left: var(--bd); top: 0;
@@ -353,6 +353,23 @@ body.jingle-on #logo { visibility: hidden; }
 @keyframes ltTextOut {
   from { opacity: 1; }
   to   { opacity: 0; }
+}
+
+/* ── CORRECTIF APP MOBILE : la barre du haut doit se rétracter entièrement (pas de trait résiduel) ── */
+@media (pointer: coarse), (display-mode: standalone), (display-mode: fullscreen) {
+  .lt-top, .lt-bottom, .lt-top-face, .lt-top-left, .lt-top-bottom, .lt-bottom-face {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform-style: flat;
+  }
+  .lt-top, .lt-bottom { will-change: transform; }
+  #lowerThird.closing .lt-top    { animation-name: ltHideMobile; }
+  #lowerThird.closing .lt-bottom { animation-name: ltHideMobile; }
+}
+@keyframes ltHideMobile {
+  0%   { transform: scaleX(1); visibility: visible; }
+  99%  { transform: scaleX(0.001); visibility: visible; }
+  100% { transform: scaleX(0); visibility: hidden; }
 }
 
 /* ── SPLASH ── */
